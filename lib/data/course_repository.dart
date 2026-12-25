@@ -1,15 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' show Color;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/config.dart';
 import '../core/offline.dart';
 import '../core/providers.dart';
 
 class Level {
-  const Level({required this.id, required this.name, required this.position});
+  const Level({
+    required this.id,
+    required this.name,
+    required this.position,
+    this.color,
+  });
 
   final String id;
   final Object? name;
   final int position;
+
+  /// Warna dari kolom `levels.color`; null → warna cadangan di AppConfig.
+  final Color? color;
+
+  Color get displayColor => color ?? AppConfig.levelColor(id);
 }
 
 class CourseSummary {
@@ -89,7 +101,7 @@ class CourseRepository {
       'levels',
       () => _client
           .from('levels')
-          .select('id, name, position')
+          .select('id, name, position, color')
           .order('position', ascending: true),
     );
     return [
@@ -98,6 +110,7 @@ class CourseRepository {
           id: r['id'] as String,
           name: r['name'],
           position: (r['position'] as num).toInt(),
+          color: colorFromHex(r['color'] as String?),
         ),
     ];
   }
