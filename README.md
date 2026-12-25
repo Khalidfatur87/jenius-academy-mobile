@@ -147,6 +147,21 @@ Tanpa variabel Supabase, APK tetap jadi tetapi hanya menampilkan "Aplikasi belum
 
 ### Membagikan ke penguji
 
+**Otomatis lewat Firebase App Distribution** (setiap push ke `main`):
+
+1. Firebase Console → project `jeniusacademymobile` → App Distribution → *Get started*, lalu buat
+   grup penguji beralias `penguji` dan tambahkan email penguji. (Nama lain: isi variabel GitHub
+   `FIREBASE_TESTER_GROUPS`.)
+2. Google Cloud Console → IAM → Service Accounts → buat akun dengan peran
+   **Firebase App Distribution Admin**, lalu buat kunci JSON.
+3. GitHub → Settings → Secrets and variables → Actions → **Secret**
+   `FIREBASE_APP_DISTRIBUTION_KEY` = isi file JSON tersebut (**rahasia**, jangan di-commit).
+
+Tanpa secret itu langkah ini dilewati. Isi keystore lebih dulu agar penguji bisa memperbarui
+tanpa uninstall.
+
+**Manual:**
+
 - **Firebase App Distribution** (gratis): Firebase Console → App Distribution → unggah APK → undang email penguji.
 - Atau kirim file APK langsung (penguji mengizinkan "Instal dari sumber tidak dikenal").
 

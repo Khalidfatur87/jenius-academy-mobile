@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 30
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_DISTRIBUTION: ${{ secrets.FIREBASE_APP_DISTRIBUTION_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,3 +80,21 @@ jobs:
           name: jeniusacademy-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+
+      # Kirim APK ke penguji lewat Firebase App Distribution (opsional, hanya dari main).
+      # Dilewati selama Secret FIREBASE_APP_DISTRIBUTION_KEY belum diisi.
+      - name: Bagikan ke penguji (Firebase App Distribution)
+        if: env.HAS_DISTRIBUTION == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          DISTRIBUTION_KEY: ${{ secrets.FIREBASE_APP_DISTRIBUTION_KEY }}
+          TESTER_GROUPS: ${{ vars.FIREBASE_TESTER_GROUPS || 'penguji' }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/distribution.json"
+          printf '%s' "$DISTRIBUTION_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          git log -1 --format=%s > "$RUNNER_TEMP/release-notes.txt"
+          npx --yes firebase-tools@16.0.1 appdistribution:distribute \
+            build/app/outputs/flutter-apk/app-release.apk \
+            --app 1:382458585710:android:a690d425105c6cba32fc7f \
+            --groups "$TESTER_GROUPS" \
+            --release-notes-file "$RUNNER_TEMP/release-notes.txt"
+          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
