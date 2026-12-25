@@ -1,7 +1,8 @@
 # JeniusAcademy — Aplikasi Android (Flutter)
 
 Aplikasi siswa JeniusAcademy. Memakai **Supabase yang sama** dengan website, jadi akun,
-progres, XP, dan aturan akses (RLS) sama persis. Rencana lengkap: [`docs/MOBILE_PLAN.md`](../docs/MOBILE_PLAN.md).
+progres, XP, dan aturan akses (RLS) sama persis.
+Website, database (migration), dan cron notifikasi ada di repo [Website-JeniusAcademy](https://github.com/Khalidfatur87/Website-JeniusAcademy). Rencana lengkap: [`docs/MOBILE_PLAN.md`](docs/MOBILE_PLAN.md).
 
 - Package name: **`com.jeniusacademy.app`** (jangan diubah setelah dibagikan)
 - Flutter 3.50 (stable), Riverpod, go_router, supabase_flutter, Firebase Cloud Messaging
@@ -39,7 +40,6 @@ Screenshot per layar ada di [`screenshots/`](screenshots/) (data contoh, bukan d
 1. Pasang **Flutter SDK** (stable) dan **Android Studio** — https://docs.flutter.dev/get-started/install
 2. Salin konfigurasi lalu isi (nilai sama dengan `.env` website):
    ```bash
-   cd mobile
    cp env.example.json env.json
    ```
    | Kunci | Isi |
@@ -81,14 +81,14 @@ Tombol "Lanjutkan dengan Google" baru muncul setelah dikonfigurasi:
 
 Alur: login → aplikasi minta izin notifikasi → token FCM disimpan lewat RPC
 `register_device_token` (tabel `device_tokens`, migration `20261225000000_device_tokens.sql`)
-→ setiap hari 19.00 WIB cron `src/app/api/cron/daily-reminder` mengirim ke siswa yang belum
+→ setiap hari 19.00 WIB cron `src/app/api/cron/daily-reminder` di repo website mengirim ke siswa yang belum
 belajar hari ini (`device_reminder_targets`). Keluar → token perangkat dihapus dulu.
 Mengetuk notifikasi membuka Beranda.
 
 Yang perlu disiapkan:
 
-1. `mobile/android/app/google-services.json` — sudah ada (project `jeniusacademymobile`).
-2. **Merge ke `main`** agar migration diterapkan otomatis oleh CI.
+1. `android/app/google-services.json` — sudah ada (project `jeniusacademymobile`).
+2. Migration `device_tokens` ada di repo website dan diterapkan otomatis oleh CI-nya (sudah ikut di `main`).
 3. Vercel → Settings → Environment Variables: **`FIREBASE_SERVICE_ACCOUNT`** = isi lengkap
    file JSON dari Firebase Console → Project settings → Service accounts →
    *Generate new private key*. **Rahasia** — jangan di-commit, jangan dikirim lewat chat.
@@ -108,7 +108,7 @@ keytool -genkey -v -keystore ~/jeniusacademy-upload.jks -keyalg RSA -keysize 204
   -validity 10000 -alias upload
 ```
 
-Lalu buat `mobile/android/key.properties` (**jangan di-commit**, sudah di `.gitignore`):
+Lalu buat `android/key.properties` (**jangan di-commit**, sudah di `.gitignore`):
 
 ```properties
 storeFile=/home/anda/jeniusacademy-upload.jks
@@ -129,7 +129,7 @@ flutter build apk --release --dart-define-from-file=env.json
 ### Build otomatis di GitHub (gratis, tanpa laptop)
 
 Workflow `.github/workflows/mobile.yml` menjalankan analyze, test, dan build APK setiap ada
-perubahan di `mobile/`. APK bisa diunduh di tab **Actions → run terbaru → Artifacts → jeniusacademy-apk**.
+perubahan. APK bisa diunduh di tab **Actions → run terbaru → Artifacts → jeniusacademy-apk**.
 
 Isi di GitHub → Settings → Secrets and variables → Actions:
 
@@ -161,7 +161,7 @@ lib/
   features/               satu folder per layar
   l10n/                   app_id.arb, app_en.arb (teks antarmuka)
   widgets/                komponen bersama
-test/                     tes; domain/ memakai ../shared/fixtures (sama dengan tes website)
+test/                     tes; domain/ memakai shared/fixtures (sama dengan tes website)
 ```
 
 **Aturan:** logika yang juga ada di website ditulis ulang di `lib/domain/` dan diuji dengan

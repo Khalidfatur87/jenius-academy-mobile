@@ -1,26 +1,13 @@
 name: Mobile (Flutter)
 
-# Hanya berjalan jika kode aplikasi mobile atau kasus uji bersama berubah.
 on:
   push:
-    paths:
-      - "mobile/**"
-      - "shared/**"
-      - ".github/workflows/mobile.yml"
   pull_request:
-    paths:
-      - "mobile/**"
-      - "shared/**"
-      - ".github/workflows/mobile.yml"
   workflow_dispatch:
 
 concurrency:
   group: mobile-${{ github.ref }}
   cancel-in-progress: true
-
-defaults:
-  run:
-    working-directory: mobile
 
 jobs:
   build:
@@ -91,5 +78,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: jeniusacademy-apk
-          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14

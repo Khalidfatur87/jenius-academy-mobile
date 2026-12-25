@@ -6,7 +6,7 @@ import 'package:jeniusacademy/domain/tryout.dart';
 
 /// Kasus uji yang sama dengan website (src/lib/tryout.test.ts).
 void main() {
-  final shared = jsonDecode(File('../shared/fixtures/tryout.json').readAsStringSync())
+  final shared = jsonDecode(File('shared/fixtures/tryout.json').readAsStringSync())
       as Map<String, dynamic>;
   final minutes = [for (final s in shared['sections'] as List) (s as Map)['minutes'] as int];
   final start = DateTime.parse(shared['start'] as String);

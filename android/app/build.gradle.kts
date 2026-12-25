@@ -14,7 +14,7 @@ if (file("google-services.json").exists()) {
 
 // Kunci tanda tangan release dibaca dari android/key.properties (JANGAN di-commit).
 // Tanpa file itu, build release memakai kunci debug: APK bisa dipasang, tetapi versi
-// berikutnya dari komputer lain tidak bisa menimpanya. Lihat mobile/README.md.
+// berikutnya dari komputer lain tidak bisa menimpanya. Lihat README.md.
 val keystoreProperties = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }

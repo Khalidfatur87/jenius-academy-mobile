@@ -6,7 +6,7 @@ import 'package:jeniusacademy/domain/live.dart';
 
 /// Kasus uji yang sama dengan website (src/lib/live.test.ts).
 void main() {
-  final shared = jsonDecode(File('../shared/fixtures/live.json').readAsStringSync()) as Map<String, dynamic>;
+  final shared = jsonDecode(File('shared/fixtures/live.json').readAsStringSync()) as Map<String, dynamic>;
 
   test('livePhase', () {
     final start = DateTime.parse(shared['startsAt'] as String);

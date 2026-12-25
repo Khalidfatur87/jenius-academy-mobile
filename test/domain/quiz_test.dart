@@ -6,7 +6,7 @@ import 'package:jeniusacademy/domain/quiz.dart';
 
 /// Kasus uji yang sama dengan website (src/lib/quiz.test.ts).
 void main() {
-  final shared = jsonDecode(File('../shared/fixtures/quiz.json').readAsStringSync())
+  final shared = jsonDecode(File('shared/fixtures/quiz.json').readAsStringSync())
       as Map<String, dynamic>;
 
   Attempt attempt(Map a) => Attempt(

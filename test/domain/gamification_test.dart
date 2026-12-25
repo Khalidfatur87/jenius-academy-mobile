@@ -7,7 +7,7 @@ import 'package:jeniusacademy/domain/gamification.dart';
 /// Kasus uji yang sama dengan website (src/lib/gamification.test.ts).
 void main() {
   final shared = jsonDecode(
-    File('../shared/fixtures/gamification.json').readAsStringSync(),
+    File('shared/fixtures/gamification.json').readAsStringSync(),
   ) as Map<String, dynamic>;
 
   test('xpForLevel', () {
