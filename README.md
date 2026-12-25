@@ -80,7 +80,7 @@ Tombol "Lanjutkan dengan Google" baru muncul setelah dikonfigurasi:
 ## Push notification (pengingat belajar harian)
 
 Alur: login → aplikasi minta izin notifikasi → token FCM disimpan lewat RPC
-`register_device_token` (tabel `device_tokens`, migration `20261121000000_device_tokens.sql`)
+`register_device_token` (tabel `device_tokens`, migration `20261225000000_device_tokens.sql`)
 → setiap hari 19.00 WIB cron `src/app/api/cron/daily-reminder` mengirim ke siswa yang belum
 belajar hari ini (`device_reminder_targets`). Keluar → token perangkat dihapus dulu.
 Mengetuk notifikasi membuka Beranda.
