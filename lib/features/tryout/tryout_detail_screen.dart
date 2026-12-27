@@ -228,7 +228,12 @@ class _Leaderboard extends ConsumerWidget {
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
             tileColor: r.isMe ? scheme.primaryContainer : null,
-            leading: CircleAvatar(radius: 14, child: Text('${r.rank}', style: const TextStyle(fontSize: 12))),
+            leading: CircleAvatar(
+              radius: 14,
+              backgroundColor: r.isMe ? scheme.primary : null,
+              foregroundColor: r.isMe ? scheme.onPrimary : null,
+              child: Text('${r.rank}', style: const TextStyle(fontSize: 12)),
+            ),
             title: Text('${r.name ?? t.tryoutHiddenName}${r.isMe ? ' (${t.tryoutYou})' : ''}'),
             trailing: Text('${r.score}/${r.total}'),
           ),

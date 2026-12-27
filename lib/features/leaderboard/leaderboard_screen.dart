@@ -48,7 +48,11 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                     final r = list[i];
                     return ListTile(
                       tileColor: r.isMe ? scheme.primaryContainer : null,
-                      leading: CircleAvatar(child: Text('${r.rank}')),
+                      leading: CircleAvatar(
+                        backgroundColor: r.isMe ? scheme.primary : null,
+                        foregroundColor: r.isMe ? scheme.onPrimary : null,
+                        child: Text('${r.rank}'),
+                      ),
                       title: Text(r.name),
                       trailing: Text('${r.xp} XP'),
                     );

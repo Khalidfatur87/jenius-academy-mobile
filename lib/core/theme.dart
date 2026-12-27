@@ -15,10 +15,16 @@ ThemeData buildTheme(Brightness brightness) {
     brightness: brightness,
   );
   final scheme = dark
-      ? base
+      ? base.copyWith(
+          primaryContainer: const Color(0xFF1D4A55),
+          onPrimaryContainer: const Color(0xFFC9EEF6),
+        )
       : base.copyWith(
           primary: AppConfig.primary,
           onPrimary: Colors.white,
+          // Bawaan varian fidelity = toska pekat; teks biasa di atasnya tidak terbaca.
+          primaryContainer: const Color(0xFFD5EDF2),
+          onPrimaryContainer: const Color(0xFF0B3C47),
           secondary: AppConfig.accent,
           onSecondary: Colors.white,
           surface: Colors.white,
