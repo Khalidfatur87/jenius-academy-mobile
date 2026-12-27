@@ -129,7 +129,8 @@ flutter build apk --release --dart-define-from-file=env.json
 ### Build otomatis di GitHub (gratis, tanpa laptop)
 
 Workflow `.github/workflows/mobile.yml` menjalankan analyze, test, dan build APK setiap ada
-perubahan. APK bisa diunduh di tab **Actions → run terbaru → Artifacts → jeniusacademy-apk**.
+perubahan. APK **tidak** disimpan di Artifacts atau Releases, karena repo ini publik; APK hanya
+dikirim ke penguji yang disetujui lewat Firebase App Distribution (lihat di bawah).
 
 Isi di GitHub → Settings → Secrets and variables → Actions:
 

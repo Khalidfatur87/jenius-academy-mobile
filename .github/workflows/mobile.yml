@@ -73,26 +73,10 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 
-      # Rilis publik (tag v*) harus memakai kunci tetap, login Google, dan nomor versi yang sama.
-      - name: Periksa kelengkapan rilis
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-        run: |
-          [ "$HAS_KEYSTORE" = "true" ] || { echo "::error::Secret keystore belum diisi."; exit 1; }
-          [ -n "$GOOGLE_WEB_CLIENT_ID" ] || { echo "::error::Variabel GOOGLE_WEB_CLIENT_ID belum diisi."; exit 1; }
-          version="$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)"
-          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::Tag $GITHUB_REF_NAME tidak sama dengan versi pubspec ($version)."; exit 1; }
-
       - run: flutter build apk --release --dart-define-from-file=env.json
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: jeniusacademy-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
-
-      # Kirim APK ke penguji lewat Firebase App Distribution (opsional, hanya dari main).
+      # APK tidak disimpan di Artifacts atau Releases: di repo publik keduanya bisa diunduh
+      # orang lain. Satu-satunya jalur unduh = Firebase App Distribution, per email penguji.
       # Dilewati selama Secret FIREBASE_APP_DISTRIBUTION_KEY belum diisi.
       - name: Bagikan ke penguji (Firebase App Distribution)
         if: env.HAS_DISTRIBUTION == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -109,23 +93,3 @@ jobs:
             --groups "$TESTER_GROUPS" \
             --release-notes-file "$RUNNER_TEMP/release-notes.txt"
           rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
-
-  # Tag versi (mis. v1.0.0) → GitHub Release berisi APK yang bisa diunduh siapa saja.
-  rilis:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: jeniusacademy-apk
-      - name: Buat GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          mv app-release.apk "JeniusAcademy-$GITHUB_REF_NAME.apk"
-          gh release create "$GITHUB_REF_NAME" "JeniusAcademy-$GITHUB_REF_NAME.apk" \
-            --verify-tag --title "JeniusAcademy $GITHUB_REF_NAME" --generate-notes
