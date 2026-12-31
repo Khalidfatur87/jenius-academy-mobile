@@ -12,7 +12,7 @@ Website, database (migration), dan cron notifikasi ada di repo [Website-JeniusAc
 
 | Layar | Isi |
 |---|---|
-| Masuk / Daftar / Lupa sandi | Login email + kata sandi Supabase. Tautan email (konfirmasi, reset sandi) dibuka di website. |
+| Masuk / Daftar / Lupa sandi | Login Google atau email + kata sandi Supabase. Tautan email (konfirmasi, reset sandi) dibuka di website. |
 | Beranda | Level & XP, XP minggu ini, pelajaran selesai, streak terbaik, 10 lencana (RPC `my_achievements`) |
 | Kelas | Katalog kelas terbit + filter jenjang; detail kelas dengan progres, tombol "Lanjutkan belajar", tanda pelajaran selesai |
 | Pelajaran | Video YouTube, catatan, materi (dibuka lewat tautan sementara 1 jam), tandai selesai, pelajaran berikutnya. Tanpa hak akses: layar "khusus pelanggan" — video & catatan tidak dikirim database |
@@ -29,11 +29,20 @@ Website, database (migration), dan cron notifikasi ada di repo [Website-JeniusAc
 | Widget | Widget layar utama Android: streak, level & XP minggu ini (StreakWidgetProvider.kt) |
 | Notifikasi | Izin saat login, token didaftarkan & dihapus saat keluar, pengingat harian 19.00 WIB, ketuk → Beranda |
 | Profil | Ubah nama & foto (galeri, diperkecil 512 px, bucket `avatars`), target mingguan, tampil/sembunyi di peringkat, daftar sertifikat, bahasa ID/EN (tersimpan di perangkat), keluar |
-| Latihan | "Segera hadir" |
 
 ![Tampilan aplikasi](screenshots/jeniusacademy-portofolio.png)
 
 Screenshot per layar ada di [`screenshots/`](screenshots/) (data contoh, bukan data asli).
+
+## Langganan & pembayaran
+
+Aplikasi ini **tidak punya tombol beli**. Siswa membayar di website (Midtrans, saat ini mode uji
+coba), lalu kelasnya ikut terbuka di aplikasi karena akun dan database-nya sama. Tidak ada kunci
+Midtrans di aplikasi. Caranya ada di README
+[Website-JeniusAcademy](https://github.com/Khalidfatur87/Website-JeniusAcademy#pembayaran-online-midtrans).
+
+Kalau nanti masuk Play Store, penjualan konten digital **di dalam aplikasi** umumnya wajib lewat
+Google Play Billing, jadi jangan menambahkan tautan bayar tanpa mengecek kebijakannya.
 
 ## Menjalankan di laptop
 
@@ -46,7 +55,12 @@ Screenshot per layar ada di [`screenshots/`](screenshots/) (data contoh, bukan d
    |---|---|
    | `SUPABASE_URL` | = `NEXT_PUBLIC_SUPABASE_URL` |
    | `SUPABASE_PUBLISHABLE_KEY` | = `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
-   | `SITE_URL` | alamat website (untuk tautan di email), mis. `https://jeniusacademy.vercel.app` |
+   | `SITE_URL` | alamat website (untuk tautan di email), mis. `https://jenius-academy-one.vercel.app` |
+   | `GOOGLE_WEB_CLIENT_ID` | (opsional) Client ID **Web** untuk login Google |
+
+   > **Jangan taruh kunci rahasia di `env.json`** (`SUPABASE_SECRET_KEY`, `CRON_SECRET`,
+   > `FIREBASE_SERVICE_ACCOUNT`, `MIDTRANS_SERVER_KEY`). Semua isinya ikut masuk ke APK dan bisa
+   > dibaca orang lain. Tempatnya di Vercel.
 3. Sambungkan HP Android (aktifkan *USB debugging*) atau buka emulator, lalu:
    ```bash
    flutter pub get
@@ -94,7 +108,12 @@ Yang perlu disiapkan:
    *Generate new private key*. **Rahasia** — jangan di-commit, jangan dikirim lewat chat.
    (`CRON_SECRET` dan `SUPABASE_SECRET_KEY` juga harus sudah diisi.)
 
-Tanpa langkah 2–3 aplikasi tetap jalan normal; pengingat saja yang tidak terkirim.
+Setelah mengisi variabel, **deploy ulang** website. Tanpa langkah 2–3 aplikasi tetap jalan normal;
+pengingat saja yang tidak terkirim.
+
+Menguji tanpa menunggu jam 19.00: biarkan aplikasi di latar belakang, lalu Vercel → Settings →
+Cron Jobs → `daily-reminder` → **Run**. Akunnya harus belum belajar hari itu. Di paket gratis
+Vercel, waktu kirim bisa bergeser sampai pukul 20.00.
 
 ## Membuat APK
 
@@ -139,6 +158,7 @@ Isi di GitHub → Settings → Secrets and variables → Actions:
 | Variable | `SUPABASE_URL` | URL Supabase |
 | Variable | `SUPABASE_PUBLISHABLE_KEY` | publishable key Supabase |
 | Variable | `SITE_URL` | alamat website |
+| Variable | `GOOGLE_WEB_CLIENT_ID` | Client ID **Web** (tanpa ini tombol Google tidak muncul) |
 | Secret | `ANDROID_KEYSTORE_BASE64` | isi keystore: `base64 -w0 jeniusacademy-upload.jks` |
 | Secret | `ANDROID_KEYSTORE_PASSWORD` | password keystore |
 | Secret | `ANDROID_KEY_ALIAS` | `upload` |
@@ -157,6 +177,9 @@ Tanpa variabel Supabase, APK tetap jadi tetapi hanya menampilkan "Aplikasi belum
    **Firebase App Distribution Admin**, lalu buat kunci JSON.
 3. GitHub → Settings → Secrets and variables → Actions → **Secret**
    `FIREBASE_APP_DISTRIBUTION_KEY` = isi file JSON tersebut (**rahasia**, jangan di-commit).
+
+Jika gagal dengan `404 Requested entity was not found`, cek **alias** grupnya: harus persis
+`penguji`, bukan hanya namanya.
 
 Tanpa secret itu langkah ini dilewati. Isi keystore lebih dulu agar penguji bisa memperbarui
 tanpa uninstall.

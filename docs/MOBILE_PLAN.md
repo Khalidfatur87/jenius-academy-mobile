@@ -1,25 +1,25 @@
 # Rencana Aplikasi Mobile JeniusAcademy
 
-Status: **Fase 1 (MVP) selesai di kode** — menunggu uji dengan data asli di perangkat. Kerangka aplikasi ada di [`mobile/`](../mobile/README.md).
+Status: **v1.0.1**. Fase 1–2 selesai, Fase 3 tinggal push mingguan untuk orang tua. Login Google dan push harian sudah diuji di emulator dengan data asli. Panduan menjalankan ada di [`README.md`](../README.md).
 
 ## Keputusan
 
 | Hal | Keputusan |
 |---|---|
 | Teknologi | **Flutter** (Dart), Riverpod, go_router, supabase_flutter |
-| Platform | **Android dulu**, dibagikan sebagai APK (belum ke Play Store) |
+| Platform | **Android dulu**, dibagikan sebagai APK ke penguji lewat Firebase App Distribution (belum ke Play Store) |
 | Package name | `com.jeniusacademy.app` |
-| Repo | Satu repo dengan website, folder `mobile/` |
-| Backend | Supabase yang sama dengan website (RLS, RPC, migration di `supabase/migrations/`) |
+| Repo | Terpisah dari website: `jenius-academy-mobile` |
+| Backend | Supabase yang sama dengan website (RLS, RPC, migration di `supabase/migrations/` repo website) |
 | Biaya | **Gratis dulu**: Supabase Free, Firebase Spark, Vercel Hobby, GitHub Actions |
-| Login | Email + kata sandi dulu; Google menyusul |
-| Pembayaran | Tidak ada tombol beli di aplikasi; langganan tetap lewat website/WhatsApp |
+| Login | Email + kata sandi, dan Google |
+| Pembayaran | Tidak ada tombol beli di aplikasi; langganan dibayar di website (Midtrans, mode uji coba) dan langsung berlaku di aplikasi |
 | CMS (`/admin`) | Tetap di website |
 
 ## Fase
 
 ### Fase 0 — Persiapan
-- [x] Proyek Flutter `mobile/`, package `com.jeniusacademy.app`, ikon brand
+- [x] Proyek Flutter, package `com.jeniusacademy.app`, ikon brand
 - [x] Tema warna brand (terang/gelap), bahasa ID/EN (ARB)
 - [x] Koneksi Supabase, login/daftar/lupa sandi
 - [x] Firebase opsional (build tetap jalan tanpa `google-services.json`)
@@ -28,7 +28,7 @@ Status: **Fase 1 (MVP) selesai di kode** — menunggu uji dengan data asli di pe
 - [x] Kasus uji bersama web ↔ aplikasi (`shared/fixtures/`), mulai dari gamifikasi
 - [x] `google-services.json` dari Firebase (project `jeniusacademymobile`)
 - [x] Variabel Supabase di GitHub Actions
-- [ ] Keystore di GitHub Actions (opsional)
+- [x] Keystore di GitHub Actions, APK dikirim ke grup `penguji` di Firebase App Distribution
 
 ### Fase 1 — MVP
 - [x] Beranda: level, XP, streak, lencana
@@ -38,7 +38,7 @@ Status: **Fase 1 (MVP) selesai di kode** — menunggu uji dengan data asli di pe
 - [x] Kuis (RPC `submit_quiz`, dinilai server) dan sertifikat (`claim_certificate`;
       cetak/PDF lewat halaman verifikasi website, daftar sertifikat di Profil)
 - [x] Push pengingat harian: migration `device_tokens` + kirim FCM dari cron `daily-reminder`
-      (aktif setelah merge ke main dan `FIREBASE_SERVICE_ACCOUNT` diisi di Vercel)
+      (aktif; diuji di emulator 28 Desember 2026)
 - [x] Simpan pilihan bahasa, ubah nama/foto profil, target mingguan, tampil di peringkat
 
 ### Fase 2 — Fitur lengkap
