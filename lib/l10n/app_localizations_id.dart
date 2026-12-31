@@ -298,6 +298,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get openOnWebsite => 'Lihat di website';
 
   @override
+  String get subscribe => 'Berlangganan';
+
+  @override
+  String get subscribeOnWebsite => 'Berlangganan di website';
+
+  @override
+  String get subscribeSameAccount =>
+      'Di website, masuk dengan akun yang sama seperti di aplikasi ini.';
+
+  @override
+  String get subscribeOpenFailed => 'Browser tidak bisa dibuka. Coba lagi.';
+
+  @override
   String completedOf(int done, int total) {
     return '$done dari $total pelajaran selesai';
   }

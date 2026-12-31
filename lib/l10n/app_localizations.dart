@@ -629,6 +629,30 @@ abstract class AppLocalizations {
   /// **'Lihat di website'**
   String get openOnWebsite;
 
+  /// No description provided for @subscribe.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlangganan'**
+  String get subscribe;
+
+  /// No description provided for @subscribeOnWebsite.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlangganan di website'**
+  String get subscribeOnWebsite;
+
+  /// No description provided for @subscribeSameAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Di website, masuk dengan akun yang sama seperti di aplikasi ini.'**
+  String get subscribeSameAccount;
+
+  /// No description provided for @subscribeOpenFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Browser tidak bisa dibuka. Coba lagi.'**
+  String get subscribeOpenFailed;
+
   /// No description provided for @completedOf.
   ///
   /// In id, this message translates to:

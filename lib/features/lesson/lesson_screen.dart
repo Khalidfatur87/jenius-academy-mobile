@@ -14,6 +14,7 @@ import '../../domain/course_progress.dart';
 import '../../domain/l10n_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/async_view.dart';
+import '../../widgets/subscribe_button.dart';
 import '../tutor/tutor_sheet.dart';
 import 'youtube_view.dart';
 
@@ -49,7 +50,7 @@ class LessonScreen extends ConsumerWidget {
         value: content,
         onRetry: () => ref.invalidate(lessonContentProvider(key)),
         builder: (c) {
-          if (c == null || !c.access) return _Locked(slug: slug);
+          if (c == null || !c.access) return _Locked(slug: slug, lessonId: lessonId);
           final notes = pickText(c.notes, locale).trim();
           final theme = Theme.of(context);
           return ListView(
@@ -270,9 +271,10 @@ class _MaterialTileState extends ConsumerState<_MaterialTile> {
 }
 
 class _Locked extends ConsumerWidget {
-  const _Locked({required this.slug});
+  const _Locked({required this.slug, required this.lessonId});
 
   final String slug;
+  final String lessonId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -291,13 +293,17 @@ class _Locked extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(t.lockedText, textAlign: TextAlign.center),
             const SizedBox(height: 24),
-            OutlinedButton.icon(
+            SubscribeButton(
+              levelId: ref.watch(courseProvider(slug)).value?.levelId,
+              onReturn: () => ref.invalidate(lessonContentProvider((slug: slug, lessonId: lessonId))),
+            ),
+            const SizedBox(height: 16),
+            TextButton(
               onPressed: () => launchUrl(
                 Uri.parse('${Env.siteUrl}/$locale/courses/$slug'),
                 mode: LaunchMode.externalApplication,
               ),
-              icon: const Icon(Icons.open_in_new),
-              label: Text(t.openOnWebsite),
+              child: Text(t.openOnWebsite),
             ),
           ],
         ),

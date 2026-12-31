@@ -11,6 +11,7 @@ import '../../domain/quiz.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/answer_option.dart';
 import '../../widgets/async_view.dart';
+import '../../widgets/subscribe_button.dart';
 import '../tutor/tutor_sheet.dart';
 
 /// Kuis pilihan ganda. Kunci jawaban baru diterima dari server setelah
@@ -46,8 +47,20 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     } on QuizException catch (e) {
       if (!mounted) return;
       final t = AppLocalizations.of(context);
+      final locked = e.error == QuizError.noAccess;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(e.error == QuizError.noAccess ? t.quizNoAccess : t.submitFailed),
+        content: Text(locked ? t.quizNoAccess : t.submitFailed),
+        // Jawaban tetap tersimpan di layar: setelah berlangganan tinggal diserahkan lagi.
+        action: locked
+            ? SnackBarAction(
+                label: t.subscribe,
+                onPressed: () => openSubscribe(
+                  context,
+                  ref,
+                  ref.read(courseProvider(widget.slug)).value?.levelId,
+                ),
+              )
+            : null,
       ));
     } catch (_) {
       if (mounted) {

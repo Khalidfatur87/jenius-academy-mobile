@@ -301,6 +301,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openOnWebsite => 'View on website';
 
   @override
+  String get subscribe => 'Subscribe';
+
+  @override
+  String get subscribeOnWebsite => 'Subscribe on the website';
+
+  @override
+  String get subscribeSameAccount =>
+      'On the website, sign in with the same account you use in this app.';
+
+  @override
+  String get subscribeOpenFailed =>
+      'The browser couldn\'t be opened. Please try again.';
+
+  @override
   String completedOf(int done, int total) {
     return '$done of $total lessons done';
   }

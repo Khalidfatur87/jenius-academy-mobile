@@ -1,6 +1,6 @@
 # Rencana Aplikasi Mobile JeniusAcademy
 
-Status: **v1.0.1**. Fase 1–2 selesai, Fase 3 tinggal push mingguan untuk orang tua. Login Google dan push harian sudah diuji di emulator dengan data asli. Panduan menjalankan ada di [`README.md`](../README.md).
+Status: **v1.0.2**. Fase 1–2 selesai, Fase 3 tinggal push mingguan untuk orang tua. Login Google dan push harian sudah diuji di emulator dengan data asli. Panduan menjalankan ada di [`README.md`](../README.md).
 
 ## Keputusan
 
@@ -13,7 +13,7 @@ Status: **v1.0.1**. Fase 1–2 selesai, Fase 3 tinggal push mingguan untuk orang
 | Backend | Supabase yang sama dengan website (RLS, RPC, migration di `supabase/migrations/` repo website) |
 | Biaya | **Gratis dulu**: Supabase Free, Firebase Spark, Vercel Hobby, GitHub Actions |
 | Login | Email + kata sandi, dan Google |
-| Pembayaran | Tidak ada tombol beli di aplikasi; langganan dibayar di website (Midtrans, mode uji coba) dan langsung berlaku di aplikasi |
+| Pembayaran | Tombol "Berlangganan di website" membuka halaman bayar di browser (Midtrans, mode uji coba); langganannya langsung berlaku di aplikasi |
 | CMS (`/admin`) | Tetap di website |
 
 ## Fase
@@ -60,6 +60,7 @@ Status: **v1.0.1**. Fase 1–2 selesai, Fase 3 tinggal push mingguan untuk orang
 
 ### Fase 4 — Play Store (nanti, berbayar $25)
 - Akun Play Console (akun pribadi baru: closed testing 12 penguji × 14 hari)
+- Cek kebijakan pembayaran Google Play: tombol "Berlangganan di website" mungkin harus dihapus
 - Kebijakan privasi, Data Safety, aturan aplikasi anak, hapus akun dari aplikasi
 
 ## Risiko

@@ -36,13 +36,15 @@ Screenshot per layar ada di [`screenshots/`](screenshots/) (data contoh, bukan d
 
 ## Langganan & pembayaran
 
-Aplikasi ini **tidak punya tombol beli**. Siswa membayar di website (Midtrans, saat ini mode uji
-coba), lalu kelasnya ikut terbuka di aplikasi karena akun dan database-nya sama. Tidak ada kunci
+Pembayaran tidak terjadi di dalam aplikasi. Pelajaran, kuis, try-out, dan kelas live yang terkunci
+menampilkan tombol **Berlangganan di website**, yang membuka halaman bayar jenjangnya di browser
+(`/checkout/<jenjang>`, lihat `lib/widgets/subscribe_button.dart`). Siswa masuk dengan akun yang sama
+dan membayar di website (Midtrans, saat ini mode uji coba), lalu kelasnya ikut terbuka di aplikasi karena akun dan database-nya sama. Tidak ada kunci
 Midtrans di aplikasi. Caranya ada di README
 [Website-JeniusAcademy](https://github.com/Khalidfatur87/Website-JeniusAcademy#pembayaran-online-midtrans).
 
 Kalau nanti masuk Play Store, penjualan konten digital **di dalam aplikasi** umumnya wajib lewat
-Google Play Billing, jadi jangan menambahkan tautan bayar tanpa mengecek kebijakannya.
+Google Play Billing. Cek kebijakannya dulu: tombol ini mungkin harus dihapus dari versi Play Store.
 
 ## Menjalankan di laptop
 

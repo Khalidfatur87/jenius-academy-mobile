@@ -10,6 +10,7 @@ import '../../domain/l10n_text.dart';
 import '../../domain/live.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/async_view.dart';
+import '../../widgets/subscribe_button.dart';
 import '../lesson/lesson_screen.dart';
 
 String _phaseLabel(AppLocalizations t, LivePhase p) => switch (p) {
@@ -168,12 +169,17 @@ class LiveDetailScreen extends ConsumerWidget {
                 Text(description),
               ],
               const SizedBox(height: 20),
-              if (access != null && !access.access)
+              if (access != null && !access.access) ...[
                 Text(
                   t.liveLocked,
                   style: TextStyle(color: theme.colorScheme.error),
-                )
-              else if (phase != LivePhase.ended) ...[
+                ),
+                const SizedBox(height: 16),
+                SubscribeButton(
+                  levelId: s.levelId,
+                  onReturn: () => ref.invalidate(liveAccessProvider(id)),
+                ),
+              ] else if (phase != LivePhase.ended) ...[
                 if (access?.joinUrl case final url?)
                   FilledButton.icon(
                     onPressed: () => launchUrl(

@@ -10,6 +10,7 @@ import '../../domain/l10n_text.dart';
 import '../../domain/tryout.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/answer_option.dart';
+import '../../widgets/subscribe_button.dart';
 
 enum _SaveState { idle, saving, saved, failed }
 
@@ -210,7 +211,31 @@ class _TryoutTakeScreenState extends ConsumerState<TryoutTakeScreen> with Widget
       };
       return Scaffold(
         appBar: AppBar(title: Text(t.tryoutTitle)),
-        body: Center(child: Padding(padding: const EdgeInsets.all(32), child: Text(msg, textAlign: TextAlign.center))),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(msg, textAlign: TextAlign.center),
+                if (_error == TryoutError.noAccess) ...[
+                  const SizedBox(height: 24),
+                  SubscribeButton(
+                    levelId: ref
+                        .watch(tryoutsProvider)
+                        .value
+                        ?.where((x) => x.slug == widget.slug)
+                        .firstOrNull
+                        ?.levelId,
+                    // Kembali ke detail, bukan langsung mulai: waktu try-out
+                    // berjalan begitu dimulai.
+                    onReturn: _leave,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       );
     }
     if (session == null || _submitting) {
